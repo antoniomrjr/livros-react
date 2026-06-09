@@ -1,26 +1,29 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import LivroLista from './pages/LivroLista';
+import LivroDados from './pages/LivroDados';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+require('bootstrap/dist/css/bootstrap.min.css');
+
+export default function App() {
+    return (
+        <BrowserRouter>
+            {/* Barra de navegação superior */}
+            <nav className="navbar navbar-dark bg-dark px-4">
+                <span className="navbar-brand">Livros React</span>
+                <div>
+                    <Link className="btn btn-outline-light me-2" to="/lista">Lista de Livros</Link>
+                    <Link className="btn btn-outline-light" to="/dados">Novo Livro</Link>
+                </div>
+            </nav>
+
+            {/* Definição das rotas da aplicação */}
+            <Routes>
+                <Route path="/lista" element={<LivroLista />} />
+                <Route path="/dados" element={<LivroDados />} />
+                {/* Redireciona a raiz para a lista */}
+                <Route path="*" element={<LivroLista />} />
+            </Routes>
+        </BrowserRouter>
+    );
 }
-
-export default App;
